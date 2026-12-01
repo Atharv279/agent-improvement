@@ -1,0 +1,133 @@
+{
+  "timestamp": "2026-12-01T04:42:43.827215+00:00",
+  "cycle_id": "4515b212",
+  "domains": [
+    {
+      "domain": "code_review",
+      "perception": {
+        "complexity": 0.3053,
+        "duplication": 0.8753,
+        "coverage": 0.4088,
+        "_hash": "655691a4f6f0"
+      },
+      "reasoning": {
+        "alerts": [
+          "duplication"
+        ],
+        "risk_score": 0.5298,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    },
+    {
+      "domain": "incident_response",
+      "perception": {
+        "severity": 0.0751,
+        "blast_radius": 0.7355,
+        "mttr": 0.0284,
+        "_hash": "f42a6977ec7d"
+      },
+      "reasoning": {
+        "alerts": [],
+        "risk_score": 0.2797,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    },
+    {
+      "domain": "data_pipeline",
+      "perception": {
+        "freshness": 0.8619,
+        "schema_drift": 0.3613,
+        "volume_anomaly": 0.115,
+        "_hash": "359808d9abb6"
+      },
+      "reasoning": {
+        "alerts": [
+          "freshness"
+        ],
+        "risk_score": 0.4461,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    },
+    {
+      "domain": "deployment",
+      "perception": {
+        "rollback_rate": 0.0519,
+        "canary_error": 0.7204,
+        "latency_p99": 0.2953,
+        "_hash": "e0c480fa9acd"
+      },
+      "reasoning": {
+        "alerts": [],
+        "risk_score": 0.3559,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    }
+  ],
+  "refinement": {
+    "adjustment": "maintain",
+    "trend": "improving",
+    "window": 4
+  },
+  "summary": {
+    "total_domains": 4,
+    "interventions": 0,
+    "avg_risk": 0.4029
+  },
+  "delta": {
+    "status": "compared",
+    "deltas": {
+      "code_review": {
+        "today": 0.5298,
+        "yesterday": 0.8191,
+        "change_pct": -35.3,
+        "direction": "down"
+      },
+      "incident_response": {
+        "today": 0.2797,
+        "yesterday": 0.7704,
+        "change_pct": -63.7,
+        "direction": "down"
+      },
+      "data_pipeline": {
+        "today": 0.4461,
+        "yesterday": 0.1845,
+        "change_pct": 141.8,
+        "direction": "up"
+      },
+      "deployment": {
+        "today": 0.3559,
+        "yesterday": 0.6096,
+        "change_pct": -41.6,
+        "direction": "down"
+      }
+    }
+  }
+}
