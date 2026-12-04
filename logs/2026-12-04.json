@@ -1,64 +1,62 @@
 {
-  "timestamp": "2026-12-04T16:59:54.891090+00:00",
-  "cycle_id": "df4f7b7c",
+  "timestamp": "2026-12-04T22:00:32.599587+00:00",
+  "cycle_id": "d4d3eb3e",
   "domains": [
     {
       "domain": "code_review",
       "perception": {
-        "complexity": 0.3736,
-        "duplication": 0.9235,
-        "coverage": 0.6004,
-        "_hash": "5ac3b669c422"
+        "complexity": 0.2245,
+        "duplication": 0.7078,
+        "coverage": 0.7156,
+        "_hash": "a4e4583eaa2b"
       },
       "reasoning": {
-        "alerts": [
-          "duplication"
-        ],
-        "risk_score": 0.6325,
-        "decision": "intervene"
+        "alerts": [],
+        "risk_score": 0.5493,
+        "decision": "monitor"
       },
       "actions": [
         {
-          "action": "mitigate_duplication",
-          "priority": "high",
-          "status": "executed"
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
         }
       ]
     },
     {
       "domain": "incident_response",
       "perception": {
-        "severity": 0.1889,
-        "blast_radius": 0.9159,
-        "mttr": 0.7283,
-        "_hash": "3f10c127ef53"
+        "severity": 0.6616,
+        "blast_radius": 0.2644,
+        "mttr": 0.5635,
+        "_hash": "2dfe18d81669"
       },
       "reasoning": {
-        "alerts": [
-          "blast_radius"
-        ],
-        "risk_score": 0.611,
-        "decision": "intervene"
+        "alerts": [],
+        "risk_score": 0.4965,
+        "decision": "monitor"
       },
       "actions": [
         {
-          "action": "mitigate_blast_radius",
-          "priority": "high",
-          "status": "executed"
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
         }
       ]
     },
     {
       "domain": "data_pipeline",
       "perception": {
-        "freshness": 0.2369,
-        "schema_drift": 0.1444,
-        "volume_anomaly": 0.2676,
-        "_hash": "375888c42637"
+        "freshness": 0.2851,
+        "schema_drift": 0.8826,
+        "volume_anomaly": 0.6269,
+        "_hash": "2ddc7ec93fa2"
       },
       "reasoning": {
-        "alerts": [],
-        "risk_score": 0.2163,
+        "alerts": [
+          "schema_drift"
+        ],
+        "risk_score": 0.5982,
         "decision": "monitor"
       },
       "actions": [
@@ -72,16 +70,16 @@
     {
       "domain": "deployment",
       "perception": {
-        "rollback_rate": 0.2575,
-        "canary_error": 0.1745,
-        "latency_p99": 0.8496,
-        "_hash": "12ac149526d7"
+        "rollback_rate": 0.7871,
+        "canary_error": 0.3079,
+        "latency_p99": 0.0621,
+        "_hash": "96884af7db41"
       },
       "reasoning": {
         "alerts": [
-          "latency_p99"
+          "rollback_rate"
         ],
-        "risk_score": 0.4272,
+        "risk_score": 0.3857,
         "decision": "monitor"
       },
       "actions": [
@@ -100,34 +98,34 @@
   },
   "summary": {
     "total_domains": 4,
-    "interventions": 2,
-    "avg_risk": 0.4718
+    "interventions": 0,
+    "avg_risk": 0.5074
   },
   "delta": {
     "status": "compared",
     "deltas": {
       "code_review": {
-        "today": 0.6325,
+        "today": 0.5493,
         "yesterday": 0.5295,
-        "change_pct": 19.5,
+        "change_pct": 3.7,
         "direction": "up"
       },
       "incident_response": {
-        "today": 0.611,
+        "today": 0.4965,
         "yesterday": 0.7577,
-        "change_pct": -19.4,
+        "change_pct": -34.5,
         "direction": "down"
       },
       "data_pipeline": {
-        "today": 0.2163,
+        "today": 0.5982,
         "yesterday": 0.4947,
-        "change_pct": -56.3,
-        "direction": "down"
+        "change_pct": 20.9,
+        "direction": "up"
       },
       "deployment": {
-        "today": 0.4272,
+        "today": 0.3857,
         "yesterday": 0.7226,
-        "change_pct": -40.9,
+        "change_pct": -46.6,
         "direction": "down"
       }
     }
