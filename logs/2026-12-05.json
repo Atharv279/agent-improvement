@@ -1,20 +1,20 @@
 {
-  "timestamp": "2026-12-05T10:38:40.240756+00:00",
-  "cycle_id": "641bf137",
+  "timestamp": "2026-12-05T17:13:04.241783+00:00",
+  "cycle_id": "180e9abe",
   "domains": [
     {
       "domain": "code_review",
       "perception": {
-        "complexity": 0.9326,
-        "duplication": 0.2399,
-        "coverage": 0.1047,
-        "_hash": "ec2d7d2f14e6"
+        "complexity": 0.8001,
+        "duplication": 0.4059,
+        "coverage": 0.4875,
+        "_hash": "3fe529ee4556"
       },
       "reasoning": {
         "alerts": [
           "complexity"
         ],
-        "risk_score": 0.4257,
+        "risk_score": 0.5645,
         "decision": "monitor"
       },
       "actions": [
@@ -28,21 +28,27 @@
     {
       "domain": "incident_response",
       "perception": {
-        "severity": 0.6807,
-        "blast_radius": 0.155,
-        "mttr": 0.9687,
-        "_hash": "65b6392b5b66"
+        "severity": 0.7954,
+        "blast_radius": 0.9997,
+        "mttr": 0.3306,
+        "_hash": "4bef18e38298"
       },
       "reasoning": {
         "alerts": [
-          "mttr"
+          "severity",
+          "blast_radius"
         ],
-        "risk_score": 0.6015,
+        "risk_score": 0.7086,
         "decision": "intervene"
       },
       "actions": [
         {
-          "action": "mitigate_mttr",
+          "action": "mitigate_severity",
+          "priority": "high",
+          "status": "executed"
+        },
+        {
+          "action": "mitigate_blast_radius",
           "priority": "high",
           "status": "executed"
         }
@@ -51,40 +57,14 @@
     {
       "domain": "data_pipeline",
       "perception": {
-        "freshness": 0.648,
-        "schema_drift": 0.7824,
-        "volume_anomaly": 0.7231,
-        "_hash": "0d2fb7f0cf1e"
+        "freshness": 0.2155,
+        "schema_drift": 0.2995,
+        "volume_anomaly": 0.2265,
+        "_hash": "a8813696828f"
       },
       "reasoning": {
-        "alerts": [
-          "schema_drift"
-        ],
-        "risk_score": 0.7178,
-        "decision": "intervene"
-      },
-      "actions": [
-        {
-          "action": "mitigate_schema_drift",
-          "priority": "high",
-          "status": "executed"
-        }
-      ]
-    },
-    {
-      "domain": "deployment",
-      "perception": {
-        "rollback_rate": 0.8077,
-        "canary_error": 0.1011,
-        "latency_p99": 0.7911,
-        "_hash": "987caab41805"
-      },
-      "reasoning": {
-        "alerts": [
-          "rollback_rate",
-          "latency_p99"
-        ],
-        "risk_score": 0.5666,
+        "alerts": [],
+        "risk_score": 0.2472,
         "decision": "monitor"
       },
       "actions": [
@@ -92,6 +72,35 @@
           "action": "log_and_watch",
           "priority": "low",
           "status": "scheduled"
+        }
+      ]
+    },
+    {
+      "domain": "deployment",
+      "perception": {
+        "rollback_rate": 0.8359,
+        "canary_error": 0.8788,
+        "latency_p99": 0.2804,
+        "_hash": "1e4bd58d29bf"
+      },
+      "reasoning": {
+        "alerts": [
+          "rollback_rate",
+          "canary_error"
+        ],
+        "risk_score": 0.665,
+        "decision": "intervene"
+      },
+      "actions": [
+        {
+          "action": "mitigate_rollback_rate",
+          "priority": "high",
+          "status": "executed"
+        },
+        {
+          "action": "mitigate_canary_error",
+          "priority": "high",
+          "status": "executed"
         }
       ]
     }
@@ -104,33 +113,33 @@
   "summary": {
     "total_domains": 4,
     "interventions": 2,
-    "avg_risk": 0.5779
+    "avg_risk": 0.5463
   },
   "delta": {
     "status": "compared",
     "deltas": {
       "code_review": {
-        "today": 0.4257,
+        "today": 0.5645,
         "yesterday": 0.5493,
-        "change_pct": -22.5,
-        "direction": "down"
+        "change_pct": 2.8,
+        "direction": "up"
       },
       "incident_response": {
-        "today": 0.6015,
+        "today": 0.7086,
         "yesterday": 0.4965,
-        "change_pct": 21.1,
+        "change_pct": 42.7,
         "direction": "up"
       },
       "data_pipeline": {
-        "today": 0.7178,
+        "today": 0.2472,
         "yesterday": 0.5982,
-        "change_pct": 20.0,
-        "direction": "up"
+        "change_pct": -58.7,
+        "direction": "down"
       },
       "deployment": {
-        "today": 0.5666,
+        "today": 0.665,
         "yesterday": 0.3857,
-        "change_pct": 46.9,
+        "change_pct": 72.4,
         "direction": "up"
       }
     }
