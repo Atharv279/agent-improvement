@@ -1,0 +1,143 @@
+{
+  "timestamp": "2026-12-10T05:01:54.062501+00:00",
+  "cycle_id": "263ee254",
+  "domains": [
+    {
+      "domain": "code_review",
+      "perception": {
+        "complexity": 0.5397,
+        "duplication": 0.924,
+        "coverage": 0.3696,
+        "_hash": "36282e533af4"
+      },
+      "reasoning": {
+        "alerts": [
+          "duplication"
+        ],
+        "risk_score": 0.6111,
+        "decision": "intervene"
+      },
+      "actions": [
+        {
+          "action": "mitigate_duplication",
+          "priority": "high",
+          "status": "executed"
+        }
+      ]
+    },
+    {
+      "domain": "incident_response",
+      "perception": {
+        "severity": 0.3012,
+        "blast_radius": 0.5378,
+        "mttr": 0.8953,
+        "_hash": "c4057a3d4654"
+      },
+      "reasoning": {
+        "alerts": [
+          "mttr"
+        ],
+        "risk_score": 0.5781,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    },
+    {
+      "domain": "data_pipeline",
+      "perception": {
+        "freshness": 0.8584,
+        "schema_drift": 0.4936,
+        "volume_anomaly": 0.9735,
+        "_hash": "30d0ebc87f33"
+      },
+      "reasoning": {
+        "alerts": [
+          "freshness",
+          "volume_anomaly"
+        ],
+        "risk_score": 0.7752,
+        "decision": "intervene"
+      },
+      "actions": [
+        {
+          "action": "mitigate_freshness",
+          "priority": "high",
+          "status": "executed"
+        },
+        {
+          "action": "mitigate_volume_anomaly",
+          "priority": "high",
+          "status": "executed"
+        }
+      ]
+    },
+    {
+      "domain": "deployment",
+      "perception": {
+        "rollback_rate": 0.7834,
+        "canary_error": 0.3958,
+        "latency_p99": 0.3334,
+        "_hash": "b543151c539a"
+      },
+      "reasoning": {
+        "alerts": [
+          "rollback_rate"
+        ],
+        "risk_score": 0.5042,
+        "decision": "monitor"
+      },
+      "actions": [
+        {
+          "action": "log_and_watch",
+          "priority": "low",
+          "status": "scheduled"
+        }
+      ]
+    }
+  ],
+  "refinement": {
+    "adjustment": "maintain",
+    "trend": "improving",
+    "window": 4
+  },
+  "summary": {
+    "total_domains": 4,
+    "interventions": 2,
+    "avg_risk": 0.6171
+  },
+  "delta": {
+    "status": "compared",
+    "deltas": {
+      "code_review": {
+        "today": 0.6111,
+        "yesterday": 0.452,
+        "change_pct": 35.2,
+        "direction": "up"
+      },
+      "incident_response": {
+        "today": 0.5781,
+        "yesterday": 0.7942,
+        "change_pct": -27.2,
+        "direction": "down"
+      },
+      "data_pipeline": {
+        "today": 0.7752,
+        "yesterday": 0.542,
+        "change_pct": 43.0,
+        "direction": "up"
+      },
+      "deployment": {
+        "today": 0.5042,
+        "yesterday": 0.6352,
+        "change_pct": -20.6,
+        "direction": "down"
+      }
+    }
+  }
+}
