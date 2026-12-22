@@ -1,18 +1,18 @@
 {
-  "timestamp": "2026-12-22T15:52:35.007930+00:00",
-  "cycle_id": "87605202",
+  "timestamp": "2026-12-22T20:26:17.615828+00:00",
+  "cycle_id": "48a4344e",
   "domains": [
     {
       "domain": "code_review",
       "perception": {
-        "complexity": 0.1831,
-        "duplication": 0.1925,
-        "coverage": 0.0079,
-        "_hash": "8603fd21b912"
+        "complexity": 0.5118,
+        "duplication": 0.6633,
+        "coverage": 0.502,
+        "_hash": "0e28551ea977"
       },
       "reasoning": {
         "alerts": [],
-        "risk_score": 0.1278,
+        "risk_score": 0.559,
         "decision": "monitor"
       },
       "actions": [
@@ -26,16 +26,37 @@
     {
       "domain": "incident_response",
       "perception": {
-        "severity": 0.9743,
-        "blast_radius": 0.3017,
-        "mttr": 0.41,
-        "_hash": "126707543da6"
+        "severity": 0.4409,
+        "blast_radius": 0.7941,
+        "mttr": 0.7463,
+        "_hash": "ffd987ae1694"
       },
       "reasoning": {
         "alerts": [
-          "severity"
+          "blast_radius"
         ],
-        "risk_score": 0.562,
+        "risk_score": 0.6604,
+        "decision": "intervene"
+      },
+      "actions": [
+        {
+          "action": "mitigate_blast_radius",
+          "priority": "high",
+          "status": "executed"
+        }
+      ]
+    },
+    {
+      "domain": "data_pipeline",
+      "perception": {
+        "freshness": 0.6349,
+        "schema_drift": 0.704,
+        "volume_anomaly": 0.3792,
+        "_hash": "9c0e1785aee0"
+      },
+      "reasoning": {
+        "alerts": [],
+        "risk_score": 0.5727,
         "decision": "monitor"
       },
       "actions": [
@@ -47,45 +68,16 @@
       ]
     },
     {
-      "domain": "data_pipeline",
-      "perception": {
-        "freshness": 0.8768,
-        "schema_drift": 0.9607,
-        "volume_anomaly": 0.3251,
-        "_hash": "5d650492b035"
-      },
-      "reasoning": {
-        "alerts": [
-          "freshness",
-          "schema_drift"
-        ],
-        "risk_score": 0.7209,
-        "decision": "intervene"
-      },
-      "actions": [
-        {
-          "action": "mitigate_freshness",
-          "priority": "high",
-          "status": "executed"
-        },
-        {
-          "action": "mitigate_schema_drift",
-          "priority": "high",
-          "status": "executed"
-        }
-      ]
-    },
-    {
       "domain": "deployment",
       "perception": {
-        "rollback_rate": 0.2706,
-        "canary_error": 0.6787,
-        "latency_p99": 0.2477,
-        "_hash": "eaa8142d4062"
+        "rollback_rate": 0.6851,
+        "canary_error": 0.1524,
+        "latency_p99": 0.7186,
+        "_hash": "9adf4ebdc27f"
       },
       "reasoning": {
         "alerts": [],
-        "risk_score": 0.399,
+        "risk_score": 0.5187,
         "decision": "monitor"
       },
       "actions": [
@@ -98,40 +90,40 @@
     }
   ],
   "refinement": {
-    "adjustment": "tighten_thresholds",
-    "trend": "degrading",
+    "adjustment": "maintain",
+    "trend": "improving",
     "window": 4
   },
   "summary": {
     "total_domains": 4,
     "interventions": 1,
-    "avg_risk": 0.4524
+    "avg_risk": 0.5777
   },
   "delta": {
     "status": "compared",
     "deltas": {
       "code_review": {
-        "today": 0.1278,
+        "today": 0.559,
         "yesterday": 0.2618,
-        "change_pct": -51.2,
-        "direction": "down"
+        "change_pct": 113.5,
+        "direction": "up"
       },
       "incident_response": {
-        "today": 0.562,
+        "today": 0.6604,
         "yesterday": 0.3601,
-        "change_pct": 56.1,
+        "change_pct": 83.4,
         "direction": "up"
       },
       "data_pipeline": {
-        "today": 0.7209,
+        "today": 0.5727,
         "yesterday": 0.607,
-        "change_pct": 18.8,
-        "direction": "up"
+        "change_pct": -5.7,
+        "direction": "down"
       },
       "deployment": {
-        "today": 0.399,
+        "today": 0.5187,
         "yesterday": 0.2416,
-        "change_pct": 65.1,
+        "change_pct": 114.7,
         "direction": "up"
       }
     }
