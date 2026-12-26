@@ -1,20 +1,18 @@
 {
-  "timestamp": "2026-12-26T18:52:32.168953+00:00",
-  "cycle_id": "e8eb5cf2",
+  "timestamp": "2026-12-26T23:38:33.986787+00:00",
+  "cycle_id": "baf3b6eb",
   "domains": [
     {
       "domain": "code_review",
       "perception": {
-        "complexity": 0.7713,
-        "duplication": 0.122,
-        "coverage": 0.0723,
-        "_hash": "c5dcffc91c62"
+        "complexity": 0.198,
+        "duplication": 0.3126,
+        "coverage": 0.7075,
+        "_hash": "5dc336d92ba4"
       },
       "reasoning": {
-        "alerts": [
-          "complexity"
-        ],
-        "risk_score": 0.3219,
+        "alerts": [],
+        "risk_score": 0.406,
         "decision": "monitor"
       },
       "actions": [
@@ -28,14 +26,16 @@
     {
       "domain": "incident_response",
       "perception": {
-        "severity": 0.1375,
-        "blast_radius": 0.6605,
-        "mttr": 0.715,
-        "_hash": "8c13e2ac70ec"
+        "severity": 0.4474,
+        "blast_radius": 0.2747,
+        "mttr": 0.8892,
+        "_hash": "77b397558d21"
       },
       "reasoning": {
-        "alerts": [],
-        "risk_score": 0.5043,
+        "alerts": [
+          "mttr"
+        ],
+        "risk_score": 0.5371,
         "decision": "monitor"
       },
       "actions": [
@@ -49,46 +49,44 @@
     {
       "domain": "data_pipeline",
       "perception": {
-        "freshness": 0.6752,
-        "schema_drift": 0.1546,
-        "volume_anomaly": 0.7676,
-        "_hash": "3f3137f346c3"
+        "freshness": 0.6707,
+        "schema_drift": 0.496,
+        "volume_anomaly": 0.6464,
+        "_hash": "1459ad3925b0"
       },
       "reasoning": {
-        "alerts": [
-          "volume_anomaly"
-        ],
-        "risk_score": 0.5325,
-        "decision": "monitor"
+        "alerts": [],
+        "risk_score": 0.6044,
+        "decision": "intervene"
       },
-      "actions": [
-        {
-          "action": "log_and_watch",
-          "priority": "low",
-          "status": "scheduled"
-        }
-      ]
+      "actions": []
     },
     {
       "domain": "deployment",
       "perception": {
-        "rollback_rate": 0.3515,
-        "canary_error": 0.3177,
-        "latency_p99": 0.768,
-        "_hash": "6c20f30c92a2"
+        "rollback_rate": 0.8985,
+        "canary_error": 0.2572,
+        "latency_p99": 0.7705,
+        "_hash": "e204ec5bcb55"
       },
       "reasoning": {
         "alerts": [
+          "rollback_rate",
           "latency_p99"
         ],
-        "risk_score": 0.4791,
-        "decision": "monitor"
+        "risk_score": 0.6421,
+        "decision": "intervene"
       },
       "actions": [
         {
-          "action": "log_and_watch",
-          "priority": "low",
-          "status": "scheduled"
+          "action": "mitigate_rollback_rate",
+          "priority": "high",
+          "status": "executed"
+        },
+        {
+          "action": "mitigate_latency_p99",
+          "priority": "high",
+          "status": "executed"
         }
       ]
     }
@@ -100,35 +98,35 @@
   },
   "summary": {
     "total_domains": 4,
-    "interventions": 0,
-    "avg_risk": 0.4595
+    "interventions": 2,
+    "avg_risk": 0.5474
   },
   "delta": {
     "status": "compared",
     "deltas": {
       "code_review": {
-        "today": 0.3219,
+        "today": 0.406,
         "yesterday": 0.4251,
-        "change_pct": -24.3,
+        "change_pct": -4.5,
         "direction": "down"
       },
       "incident_response": {
-        "today": 0.5043,
+        "today": 0.5371,
         "yesterday": 0.4586,
-        "change_pct": 10.0,
+        "change_pct": 17.1,
         "direction": "up"
       },
       "data_pipeline": {
-        "today": 0.5325,
+        "today": 0.6044,
         "yesterday": 0.4162,
-        "change_pct": 27.9,
+        "change_pct": 45.2,
         "direction": "up"
       },
       "deployment": {
-        "today": 0.4791,
+        "today": 0.6421,
         "yesterday": 0.6071,
-        "change_pct": -21.1,
-        "direction": "down"
+        "change_pct": 5.8,
+        "direction": "up"
       }
     }
   }
