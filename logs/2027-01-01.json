@@ -1,18 +1,18 @@
 {
-  "timestamp": "2027-01-01T09:42:55.353837+00:00",
-  "cycle_id": "f0805000",
+  "timestamp": "2027-01-01T16:41:23.885212+00:00",
+  "cycle_id": "dd51b26b",
   "domains": [
     {
       "domain": "code_review",
       "perception": {
-        "complexity": 0.2051,
-        "duplication": 0.4959,
-        "coverage": 0.4389,
-        "_hash": "490d418da4d1"
+        "complexity": 0.1572,
+        "duplication": 0.4356,
+        "coverage": 0.1783,
+        "_hash": "e891a56b1bd7"
       },
       "reasoning": {
         "alerts": [],
-        "risk_score": 0.38,
+        "risk_score": 0.257,
         "decision": "monitor"
       },
       "actions": [
@@ -26,14 +26,14 @@
     {
       "domain": "incident_response",
       "perception": {
-        "severity": 0.0074,
-        "blast_radius": 0.2283,
-        "mttr": 0.6681,
-        "_hash": "4097e6de022a"
+        "severity": 0.1852,
+        "blast_radius": 0.7472,
+        "mttr": 0.0988,
+        "_hash": "08b416f95fd0"
       },
       "reasoning": {
         "alerts": [],
-        "risk_score": 0.3013,
+        "risk_score": 0.3437,
         "decision": "monitor"
       },
       "actions": [
@@ -47,46 +47,46 @@
     {
       "domain": "data_pipeline",
       "perception": {
-        "freshness": 0.0332,
-        "schema_drift": 0.5338,
-        "volume_anomaly": 0.1824,
-        "_hash": "ef1ff4f9c69a"
+        "freshness": 0.7791,
+        "schema_drift": 0.7607,
+        "volume_anomaly": 0.7382,
+        "_hash": "6ced6c921cd0"
       },
       "reasoning": {
-        "alerts": [],
-        "risk_score": 0.2498,
-        "decision": "monitor"
+        "alerts": [
+          "freshness",
+          "schema_drift"
+        ],
+        "risk_score": 0.7593,
+        "decision": "intervene"
       },
       "actions": [
         {
-          "action": "log_and_watch",
-          "priority": "low",
-          "status": "scheduled"
+          "action": "mitigate_freshness",
+          "priority": "high",
+          "status": "executed"
+        },
+        {
+          "action": "mitigate_schema_drift",
+          "priority": "high",
+          "status": "executed"
         }
       ]
     },
     {
       "domain": "deployment",
       "perception": {
-        "rollback_rate": 0.2933,
-        "canary_error": 0.3547,
-        "latency_p99": 0.7503,
-        "_hash": "429be05a3f58"
+        "rollback_rate": 0.7297,
+        "canary_error": 0.5037,
+        "latency_p99": 0.6405,
+        "_hash": "99438f3b7f7c"
       },
       "reasoning": {
-        "alerts": [
-          "latency_p99"
-        ],
-        "risk_score": 0.4661,
-        "decision": "monitor"
+        "alerts": [],
+        "risk_score": 0.6246,
+        "decision": "intervene"
       },
-      "actions": [
-        {
-          "action": "log_and_watch",
-          "priority": "low",
-          "status": "scheduled"
-        }
-      ]
+      "actions": []
     }
   ],
   "refinement": {
@@ -96,35 +96,35 @@
   },
   "summary": {
     "total_domains": 4,
-    "interventions": 0,
-    "avg_risk": 0.3493
+    "interventions": 2,
+    "avg_risk": 0.4961
   },
   "delta": {
     "status": "compared",
     "deltas": {
       "code_review": {
-        "today": 0.38,
+        "today": 0.257,
         "yesterday": 0.5893,
-        "change_pct": -35.5,
+        "change_pct": -56.4,
         "direction": "down"
       },
       "incident_response": {
-        "today": 0.3013,
+        "today": 0.3437,
         "yesterday": 0.1379,
-        "change_pct": 118.5,
+        "change_pct": 149.2,
         "direction": "up"
       },
       "data_pipeline": {
-        "today": 0.2498,
+        "today": 0.7593,
         "yesterday": 0.4565,
-        "change_pct": -45.3,
-        "direction": "down"
+        "change_pct": 66.3,
+        "direction": "up"
       },
       "deployment": {
-        "today": 0.4661,
+        "today": 0.6246,
         "yesterday": 0.5315,
-        "change_pct": -12.3,
-        "direction": "down"
+        "change_pct": 17.5,
+        "direction": "up"
       }
     }
   }
